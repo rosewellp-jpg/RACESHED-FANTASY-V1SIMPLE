@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Race Shed Fantasy TV Board</title>
+  <style>
+    :root{
+      --bg:#05070c; --panel:#0d1420; --panel2:#111b2a; --text:#f7fbff; --muted:#9fb0c5; --line:#243247; --accent:#ffd54a; --red:#ff5f57;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top,#152236 0,#070b12 65%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    .wrap{padding:18px}
+    .top{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:14px}
+    .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:16px;min-height:220px}
+    .banner{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;margin-bottom:14px;border-radius:18px;background:linear-gradient(90deg,#18283f,#0f1828);border:1px solid var(--line)}
+    .title{font-size:34px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+    .small{font-size:13px;color:var(--muted)}
+    h2{margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:1px}
+    .standings table,.picks table{width:100%;border-collapse:collapse}
+    th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+    th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+    .track{height:200px;display:flex;align-items:center;justify-content:center}
+    svg{max-width:100%;height:100%}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .mini{padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .ticker{position:fixed;left:0;right:0;bottom:0;background:#0b111c;border-top:2px solid #243247;padding:10px 0;overflow:hidden;white-space:nowrap}
+    .ticker p{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite;font-size:22px;font-weight:900;color:#ffe082}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+    @media (max-width: 1100px){.top{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <div class="title">Race Shed Fantasy • TV Board</div>
+        <div class="small">Las Vegas race center • weekly pot based on submitted entries</div>
+      </div>
+      <div class="small">Open index.html for the main dashboard</div>
+    </div>
+
+    <div class="top">
+      <div class="card standings">
+        <h2>Season Standings</h2>
+        <table>
+          <thead><tr><th>#</th><th>Player</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Pat</td><td>194</td></tr>
+            <tr><td>2</td><td>Meg</td><td>182</td></tr>
+            <tr><td>3</td><td>Alz</td><td>155</td></tr>
+            <tr><td>4</td><td>Darin</td><td>100</td></tr>
+            <tr><td>5</td><td>Joe</td><td>85</td></tr>
+            <tr><td>6</td><td>Evelyn</td><td>0</td></tr>
+            <tr><td>7</td><td>Deric</td><td>0</td></tr>
+            <tr><td>8</td><td>Josh</td><td>0</td></tr>
+            <tr><td>9</td><td>Jay</td><td>0</td></tr>
+            <tr><td>10</td><td>Ryan</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Race Center</h2>
+        <div class="track">
+          <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" aria-label="track map">
+            <rect x="6" y="6" width="408" height="208" rx="28" fill="none" stroke="#243247" stroke-width="2"/>
+            <path d="M90 40 C40 40 30 75 30 110 C30 145 40 180 90 180 L330 180 C380 180 390 145 390 110 C390 75 380 40 330 40 Z"
+              fill="none" stroke="#ffd54a" stroke-width="14" stroke-linecap="round"/>
+            <line x1="95" y1="40" x2="95" y2="180" stroke="#ff5f57" stroke-width="4" stroke-dasharray="8 8"/>
+            <text x="110" y="112" fill="#9fb0c5" font-size="18" font-family="Arial">Las Vegas Motor Speedway</text>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="mini"><div class="small">Race</div><strong>Pennzoil 400</strong></div>
+          <div class="mini"><div class="small">Laps</div><strong>267</strong></div>
+          <div class="mini"><div class="small">Distance</div><strong>400.5 mi</strong></div>
+          <div class="mini"><div class="small">Speed</div><strong>185–200 mph</strong></div>
+        </div>
+      </div>
+
+      <div class="card picks">
+        <h2>Current Picks</h2>
+        <table>
+          <thead><tr><th>Player</th><th>Cars</th></tr></thead>
+          <tbody>
+            <tr><td>Pat</td><td>5 • 11 • 45</td></tr>
+            <tr><td>Meg</td><td>7 • 12 • 1</td></tr>
+            <tr><td>Darin</td><td>21 • 22 • 24</td></tr>
+            <tr><td>Alz</td><td>5 • 12 • 2</td></tr>
+            <tr><td>Joe</td><td>45 • 12 • 19</td></tr>
+            <tr><td>Josh</td><td>—</td></tr>
+            <tr><td>Jay</td><td>—</td></tr>
+            <tr><td>Ryan</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <p>LIVE INCIDENT TICKER • Car #12 crashed on lap 87 • Car #45 to the garage • Caution on lap 117 • Update this line directly in tv.html any time during the race •</p>
+  </div>
+</body>
+</html>
